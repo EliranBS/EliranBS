@@ -8,21 +8,21 @@ I build tools for development teams. I’m especially interested in what happens
 
 ### [DevOps Intake Automation](https://github.com/EliranBS/devops-intake-automation)
 
-What happens if the same VM request arrives after a worker restarts? This Python project turns Outlook-style messages into local Jira intake decisions. It stores correlation data in SQLite so a repeated message can point to the original request.
+What happens if a VM request arrives twice? Run `python -m src.intake.vm_replay` from the repository root with Python 3.11+. The first process records a synthetic request in SQLite and exits. A new process gets the same message and returns `duplicate`. One record remains. The demo runs offline and needs no credentials.
 
-[Duplicate detection tests](https://github.com/EliranBS/devops-intake-automation/blob/e56cd933945e2ca84e5ef61e2d684c3fcd5318b7/tests/unit/test_sqlite_correlation_store.py) · [Intake pipeline](https://github.com/EliranBS/devops-intake-automation/blob/e56cd933945e2ca84e5ef61e2d684c3fcd5318b7/src/intake/pipeline.py)
+[Replay demo](https://github.com/EliranBS/devops-intake-automation/blob/5f76085c76096dee4ae7b26d86aae424c117051f/src/intake/vm_replay.py) · [Regression tests](https://github.com/EliranBS/devops-intake-automation/blob/5f76085c76096dee4ae7b26d86aae424c117051f/tests/unit/test_vm_replay.py) · [Intake pipeline](https://github.com/EliranBS/devops-intake-automation/blob/5f76085c76096dee4ae7b26d86aae424c117051f/src/intake/pipeline.py)
 
 ### [Manual CI Server](https://github.com/EliranBS/manual_ci_server)
 
-A small Flask controller for studying build promotion. The controller reads the branch from a webhook payload and checks it against an allowlist. It uses Docker Compose to start a test environment and evaluates each service’s test result before promotion.
+A Flask controller that uses Docker Compose to test services before promoting them. What happens when one service passes and the next test runner crashes? The offline tests simulate both outcomes and check that only the passing service gets promoted.
 
-[Inspect the webhook handler](https://github.com/EliranBS/manual_ci_server/blob/e310a49465c574fc7cb6e715599a4619bc5c24ab/app.py#L103-L223)
+[Webhook handler](https://github.com/EliranBS/manual_ci_server/blob/c2f7dd2f8788b9f36056211174eba9b70d17fd6a/app.py#L103-L223) · [Promotion tests](https://github.com/EliranBS/manual_ci_server/blob/c2f7dd2f8788b9f36056211174eba9b70d17fd6a/tests/test_promotion.py)
 
 ### [Terraform and Kubernetes](https://github.com/EliranBS/Terraform-K8S)
 
-A local Minikube lab that deploys NGINX. Follow the pod labels from the Deployment to a NodePort Service to see how traffic reaches the workload.
+A Minikube lab that deploys NGINX with Terraform. A read-only Python check follows the Deployment through the NodePort Service to a ready endpoint. You can run the tests without a cluster using simulated `kubectl` responses.
 
-[Deployment](https://github.com/EliranBS/Terraform-K8S/blob/ee305e7715078de328de871e4533113277ebfc7c/deployment.tf) · [Service](https://github.com/EliranBS/Terraform-K8S/blob/ee305e7715078de328de871e4533113277ebfc7c/service.tf)
+[Deployment](https://github.com/EliranBS/Terraform-K8S/blob/cf4929f9dd951c7b1b383acb005b076569efe00a/deployment.tf) · [Service](https://github.com/EliranBS/Terraform-K8S/blob/cf4929f9dd951c7b1b383acb005b076569efe00a/service.tf) · [Readiness check](https://github.com/EliranBS/Terraform-K8S/blob/cf4929f9dd951c7b1b383acb005b076569efe00a/scripts/check_nginx.py) · [Offline tests](https://github.com/EliranBS/Terraform-K8S/blob/cf4929f9dd951c7b1b383acb005b076569efe00a/tests/test_check_nginx.py)
 
 ## Tools I work with
 
