@@ -14,9 +14,9 @@ What happens if a VM request arrives twice? Run `python -m src.intake.vm_replay`
 
 ### [Manual CI Server](https://github.com/EliranBS/manual_ci_server)
 
-A Flask controller that uses Docker Compose to test services before promoting them. What happens when one service passes and the next test runner crashes? The offline tests simulate both outcomes and check that only the passing service gets promoted.
+This Flask controller matches the full branch name on each GitHub push, ignores tags and deletions, and uses Docker Compose to test services before promotion. What happens when one service passes and the next test runner crashes? The offline tests simulate both outcomes and check that only the passing service gets promoted.
 
-[Webhook handler](https://github.com/EliranBS/manual_ci_server/blob/c2f7dd2f8788b9f36056211174eba9b70d17fd6a/app.py#L103-L223) · [Promotion tests](https://github.com/EliranBS/manual_ci_server/blob/c2f7dd2f8788b9f36056211174eba9b70d17fd6a/tests/test_promotion.py)
+[Webhook handler](https://github.com/EliranBS/manual_ci_server/blob/40db09268987f0d95aa8f937e6352c295d4b8e2c/app.py#L104-L230) · [Routing and promotion tests](https://github.com/EliranBS/manual_ci_server/blob/40db09268987f0d95aa8f937e6352c295d4b8e2c/tests/test_promotion.py)
 
 ### [Terraform and Kubernetes](https://github.com/EliranBS/Terraform-K8S)
 
